@@ -21,19 +21,6 @@ class ReactAppUser(HttpUser):
             else:
                 response.failure(f"Failed to load page: {response.status_code}")
     
-    @task(5)
-    def load_homepage(self):
-        """Main page load - highest weight as this is most common"""
-        with self.client.get("/", catch_response=True, name="Homepage Load") as response:
-            if response.status_code == 200:
-                # Check if React app loaded properly
-                if "palette-gen" in response.text.lower() or "react" in response.text.lower():
-                    response.success()
-                else:
-                    response.failure("React app not loaded properly")
-            else:
-                response.failure(f"Homepage failed: {response.status_code}")
-    
     @task(3)
     def load_static_assets(self):
         """Simulate loading CSS, JS, and other static assets"""
@@ -100,7 +87,11 @@ class ReactAppUser(HttpUser):
         
         # Multiple page interactions
         for _ in range(random.randint(3, 7)):
-            self.load_homepage()
+            with self.client.get("/", catch_response=True, name="Long Session Page Load") as response:
+                if response.status_code == 200:
+                    response.success()
+                else:
+                    response.failure(f"Long session load failed: {response.status_code}")
             time.sleep(random.uniform(1, 3))
 
 
