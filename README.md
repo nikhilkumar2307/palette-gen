@@ -66,7 +66,7 @@ kubectl describe hpa palette-gen-hpa
 
 ### 1. Setup
 ```bash
-cd "performance testing"
+cd PerformanceTesting
 pip3 install -r requirements.txt
 ```
 
