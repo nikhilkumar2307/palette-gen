@@ -40,8 +40,9 @@ kubectl get nodes
 
 ## Deployment
 
-### 1. Deploy to Kubernetes
+### 1. Deploy application and metrics server to Kubernetes
 ```bash
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
 kubectl apply -f Deployment/deployment.yaml
 kubectl apply -f Deployment/service.yaml
 kubectl apply -f Deployment/hpa.yaml
